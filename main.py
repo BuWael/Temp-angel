@@ -4,7 +4,7 @@ from control_panel_view import ControlPanelView
 import asyncio
 from flask import Flask
 from threading import Thread
-
+import os
 # --- Angel Keep Alive System ---
 app = Flask('')
 
@@ -104,6 +104,6 @@ async def on_voice_state_update(member, before, after):
 
 keep_alive()
 
-import os
+
 TOKEN = os.getenv("DISCORD_TOKEN")
 bot.run(TOKEN)
