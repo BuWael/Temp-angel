@@ -13,7 +13,9 @@ def home():
     return "Angel VC System Online - By Angel"
 
 def run():
-    app.run(host='0.0.0.0', port=8080)
+    # Railway يعطي بورت ديناميكي، لازم نقرأه كذا
+    port = int(os.environ.get("PORT", 8080))
+    app.run(host='0.0.0.0', port=port)
 
 def keep_alive():
     t = Thread(target=run)
@@ -102,5 +104,6 @@ async def on_voice_state_update(member, before, after):
 
 keep_alive()
 
-TOKEN = "DISCORD_TOKEN"
+import os
+TOKEN = os.getenv("DISCORD_TOKEN")
 bot.run(TOKEN)
