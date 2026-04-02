@@ -6,12 +6,12 @@ from flask import Flask
 from threading import Thread
 import os
 
-# --- Angel Keep Alive System ---
+# ---  Keep Alive System ---
 app = Flask('')
 
 @app.route('/')
 def home():
-    return "Angel VC System Online - By Angel"
+    return "DONE - By AfterLife"
 
 def run():
     # Railway requires dynamic port binding
@@ -41,12 +41,12 @@ async def on_ready():
     bot.add_view(ControlPanelView())
     await bot.tree.sync()
     
-    # Angel Streaming Status
+    
     await bot.change_presence(
         activity=discord.Streaming(name="By BuWael", url="https://twitch.tv/HeiL")
     )
 
-@bot.tree.command(name="setup", description="Set up the Angel VC channels.")
+@bot.tree.command(name="setup", description="Set up the AfterLife VC channels.")
 async def setup(interaction: discord.Interaction):
     await interaction.response.defer(ephemeral=True)
     guild = interaction.guild
@@ -75,7 +75,7 @@ async def on_voice_state_update(member, before, after):
             new_voice = await guild.create_voice_channel(name=display_name, category=category, overwrites=overwrites)
             # Link text channel to voice channel using Topic (ID)
             new_text = await guild.create_text_channel(
-                name=f"angel-control", 
+                name=f"AfterLife-control", 
                 category=category, 
                 overwrites=overwrites, 
                 topic=str(new_voice.id)
@@ -85,12 +85,12 @@ async def on_voice_state_update(member, before, after):
 
             # Send Control Panel
             embed = discord.Embed(
-                title="Angel VC Control Panel", 
+                title="AfterLife VC Control Panel", 
                 description="Use the buttons below to manage your private channel.\n"
                             "استخدم الأزرار أدناه للتحكم في الروم الخاص بك",
                 color=discord.Color.blue()
             )
-            embed.set_footer(text="System by Angel")
+            embed.set_footer(text="System by BuWael")
             await new_text.send(content=member.mention, embed=embed, view=ControlPanelView())
 
         # 2. الحذف عند الخروج
